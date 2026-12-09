@@ -1,1 +1,9 @@
 # Decision log
+
+## 2026-12-09 — Weather app implementation plan
+
+- **Did:** Created a plan based on the requirements shared in chat; implementation has not started. The project already includes Vite + React + TypeScript, Oxlint/Oxfmt, Husky, Vitest/RTL, and Playwright. `docs/TASK.md` has not been updated.
+- **Options considered:** For the saved-location collection: `useReducer` or `useState`; for persistence logic: a dedicated custom hook or keeping it alongside the component; for tests: component, hook, and reducer tests with RTL/Vitest and mocked external requests. Criteria: cohesion of `idle/loading/success/error` transitions, purity and testability of updates, user-visible behavior, and maintainability. The reading index in `docs/README.md` is currently empty.
+- **Decision & justification:** Recorded the user-provided Open-Meteo endpoint (coordinates 52.52, 13.41; `current=temperature_2m,wind_speed_10m`; hourly temperature, humidity, and wind speed) and a one-week period starting from the current date. No rationale for the period choice was provided. The choice of `useReducer`/`useState`, custom-hook boundaries, testing strategy, and hourly forecast presentation remains open.
+- **Concepts explained:** A forecast endpoint with fixed coordinates does not search for a city by itself; the city-search requirement needs a way to resolve a city to coordinates before requesting its weather. For the weekly view, the hourly-data presentation, units, and handling of current conditions versus the forecast need to be agreed.
+- **TODO:** 1) Clarify city search and the source of coordinates. 2) Choose component structure and forecast presentation. 3) Discuss `useReducer` or `useState`, `useLocalStorage` boundaries, and the testing strategy. 4) Implement data handling and UI in small, verifiable steps. 5) Run checks and prepare deployment.

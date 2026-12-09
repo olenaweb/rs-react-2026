@@ -1,0 +1,352 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-roboto: "Roboto", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --background-color: rgb(214 214 212);
+  --color: #0a0a0a;
+  --white-color: #fff;
+  --detail-color: rgb(104, 109, 4);
+  --detail-color-light: rgba(205, 211, 100, 0.963);
+  --dark-detail-color: rgb(88, 88, 85);
+  --disabled-color: rgb(128 128 128 / 73.1%);
+  --light-disabled-color: rgb(211 211 211 / 73.1%);
+  --red-color: rgb(161 7 7);
+  --header-footer-color: rgb(162, 165, 168);
+  --outline-color: #e6dede;
+  --dark-gray-color: #666;
+  --status-ok-color: #199a48;
+  --status-neutral-color: #e4c900;
+  --status-error-color: #9a1919;
+
+  font-family:
+    var(--font-inter), var(--font-roboto), var(--font-ubuntu), system-ui,
+    Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+html {
+  font-family:
+    var(--font-roboto), var(--font-inter), var(--font-ubuntu), system-ui,
+    sans-serif;
+  font-size: 16px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+
+  color: var(--color);
+
+  background: var(--background-color);
+}
+
+.bold {
+  font-weight: 600;
+  color: var(--color);
+}
+
+.error {
+  font-size: clamp(0.875rem, 0.8333rem + 0.1852vw, 1rem);
+  font-weight: 400;
+  color: var(--red-color);
+}
+
+a,
+button {
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+
+a {
+  margin-right: 5px;
+  padding: 2px 4px;
+
+  font-weight: 500;
+  color: var(--color);
+  text-decoration: none;
+  font-size: clamp(0.875rem, 0.8529rem + 0.1106vw, 0.9375rem);
+  text-shadow: #666 0px 0px 1px;
+}
+
+a:hover {
+  color: var(--detail-color);
+}
+
+h1 {
+  font-family:
+    var(--font-roboto), var(--font-inter), var(--font-ubuntu), system-ui,
+    sans-serif;
+  font-size: clamp(1.25rem, 0.9615rem + 1.1538vw, 1.8rem);
+  line-height: 1.1;
+  color: var(--detail-color);
+  text-align: center;
+  padding: 0 10px 20px;
+}
+
+h2 {
+  font-family:
+    var(--font-roboto), var(--font-inter), var(--font-ubuntu), system-ui,
+    sans-serif;
+  font-size: clamp(1.125rem, 0.8846rem + 0.9615vw, 1.75rem);
+  color: var(--color);
+}
+
+h3 {
+  font-family:
+    var(--font-roboto), var(--font-inter), var(--font-ubuntu), system-ui,
+    sans-serif;
+  font-size: clamp(1rem, 0.8798rem + 0.4808vw, 1.3125rem);
+  color: var(--color);
+}
+
+p {
+  font-size: clamp(0.875rem, 0.8529rem + 0.1106vw, 0.9375rem);
+
+  font-weight: 400;
+  color: var(--color);
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+
+  padding: 4px 23px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: clamp(0.875rem, 0.8529rem + 0.1106vw, 0.9375rem);
+  font-weight: 400;
+  color: var(--white-color);
+
+  background: var(--detail-color);
+
+  transition: all 0.25s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  color: var(--light-disabled-color);
+  opacity: 0.6;
+  background: var(--disabled-color);
+}
+
+button:hover {
+  color: var(--white-color);
+  background-color: var(--dark-detail-color);
+}
+
+button:active {
+  transform: scale(0.98);
+  color: var(--disabled-color);
+  background-color: var(--dark-detail-color);
+}
+
+.image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover;
+}
+
+input,
+select {
+  display: flex;
+  align-items: center;
+  height: 31px;
+  padding: 0 0.5rem;
+  border: 2px solid var(--detail-color);
+  border-radius: 6px;
+  color: var(--color);
+  background: var(--white-color);
+}
+
+input,
+select,
+select option {
+  font-size: clamp(0.875rem, 0.7788rem + 0.3846vw, 1.125rem);
+  font-weight: 600;
+}
+
+input::placeholder {
+  color: var(--disabled-color);
+  opacity: 1;
+}
+
+select option {
+  padding: 0.1rem 1rem;
+  color: rgb(75, 79, 2);
+  font-weight: 600;
+  background-color: var(--outline-color);
+  accent-color: var(--detail-color);
+}
+
+select option:focus {
+  outline: 2px solid var(--detail-color);
+  outline-offset: 2px;
+  border-color: var(--detail-color);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--detail-color);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 16px 0;
+}
+
+header {
+  width: 100%;
+  text-align: center;
+}
+
+footer {
+  width: 100%;
+  height: 100%;
+  background: var(--header-footer-color);
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 8%);
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 12px;
+
+  background: var(--white-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.centered-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.error-button {
+  min-width: 180px;
+}
+
+.search-panel {
+  width: min(100%, 900px);
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--white-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.search-panel-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 180px 130px;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .search-panel-form {
+    grid-template-columns: 1fr;
+  }
+
+  .search-panel-actions {
+    justify-content: flex-start;
+  }
+}
+
+.mono {
+  resize: none;
+
+  overflow-y: auto;
+
+  width: 100%;
+  min-height: 191px;
+  max-height: 400px;
+  padding: 8px;
+  border: 1px solid var(--light-disabled-color);
+  border-radius: 4px;
+
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+
+  outline: none;
+}
+
+.underline {
+  text-decoration: none;
+  padding: 0 0 4px;
+  color: black;
+  --color: var(--detail-color);
+  --width: 0%;
+  background:
+    linear-gradient(90deg, var(--color) 50%, transparent 0%)
+      calc(50% - var(--width) / 2) 0% / 0% 100%,
+    linear-gradient(var(--color) 0 0) 50% 100% / var(--width) 0.15em no-repeat;
+  transition: 0.5s;
+}
+
+.underline:hover {
+  --width: 100%;
+}
+
+.active-link {
+  font-weight: 700;
+  color: var(--detail-color);
+}
