@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ErrorTestButton from '../error/ErrorTestButton';
+import type { Units } from '../../types/types';
 
-type Units = 'metric' | 'imperial';
 
 interface SearhPanelProps {
   onSearch?: (city: string, units: Units) => void;
