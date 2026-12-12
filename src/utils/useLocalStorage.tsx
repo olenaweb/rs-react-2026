@@ -18,7 +18,7 @@ const parseSavedLocations = (
 };
 
 const useLocalStorage = (key: string, initialValue: SavedLocation[] = []) => {
-  const [location, setLocation] = useState<SavedLocation[]>(() => {
+  const [locations, setLocations] = useState<SavedLocation[]>(() => {
     if (typeof window === 'undefined') {
       return initialValue;
     }
@@ -27,10 +27,10 @@ const useLocalStorage = (key: string, initialValue: SavedLocation[] = []) => {
   });
 
   useEffect(() => {
-    window.localStorage.setItem(key, JSON.stringify(location));
-  }, [key, location]);
+    window.localStorage.setItem(key, JSON.stringify(locations));
+  }, [key, locations]);
 
-  return [location, setLocation] as const;
+  return [locations, setLocations] as const;
 };
 
 export default useLocalStorage;

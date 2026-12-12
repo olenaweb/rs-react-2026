@@ -40,7 +40,7 @@ export interface OpenMeteoErrorResponse {
 }
 
 export interface SavedWeather {
-  tempC: number;
+  temp: number;
   code: number;
   fetchedAt: number;
 }
