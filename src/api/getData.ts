@@ -31,15 +31,6 @@ const toLocationId = (
   return `${name.toLowerCase()}-${latitude.toFixed(4)}-${longitude.toFixed(4)}-${units}`;
 };
 
-const createPendingLocation = (name: string, units: Units): SavedLocation => ({
-  id: `pending-${Date.now()}`,
-  name,
-  latitude: 0,
-  longitude: 0,
-  units,
-  status: 'loading',
-});
-
 const withCoordinates = (
   location: SavedLocation,
   coordinates: Location,
@@ -87,6 +78,20 @@ const assertOpenMeteoError = (
   return candidate.error === true && typeof candidate.reason === 'string';
 };
 
+const fetchJson = async (
+  url: string,
+  requestName: string,
+  signal?: AbortSignal
+): Promise<unknown> => {
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error(`${requestName} request failed: ${response.status}`);
+  }
+
+  return response.json();
+};
+
 export const getCoordinates = async (
   city: string,
   signal?: AbortSignal
@@ -103,12 +108,11 @@ export const getCoordinates = async (
     format: 'json',
   });
 
-  const response = await fetch(`${GEOCODING_BASE_URL}?${params.toString()}`, { signal });
-  if (!response.ok) {
-    throw new Error(`Geocoding request failed: ${response.status}`);
-  }
-
-  const payload: unknown = await response.json();
+  const payload = await fetchJson(
+    `${GEOCODING_BASE_URL}?${params.toString()}`,
+    'Geocoding',
+    signal
+  );
 
   if (assertOpenMeteoError(payload)) {
     throw new Error(payload.reason);
@@ -146,12 +150,11 @@ export const getCurrentWeather = async (
     temperature_unit: temperatureUnit,
   });
 
-  const response = await fetch(`${FORECAST_BASE_URL}?${params.toString()}`, { signal });
-  if (!response.ok) {
-    throw new Error(`Weather request failed: ${response.status}`);
-  }
-
-  const payload: unknown = await response.json();
+  const payload = await fetchJson(
+    `${FORECAST_BASE_URL}?${params.toString()}`,
+    'Weather',
+    signal
+  );
 
   if (assertOpenMeteoError(payload)) {
     throw new Error(payload.reason);
@@ -182,11 +185,17 @@ export const searchAndBuildLocation = async (
 ): Promise<SavedLocation> => {
   const normalizedCity = city.trim();
 
-  let baseLocation = createPendingLocation(normalizedCity, units);
+  let baseLocation: SavedLocation = {
+    id: `pending-${Date.now()}`,
+    name: normalizedCity,
+    latitude: 0,
+    longitude: 0,
+    units,
+    status: 'loading',
+  };
 
   try {
     const coordinates = await getCoordinates(normalizedCity, signal);
-
     baseLocation = withCoordinates(baseLocation, coordinates, units);
 
     const weather = await getCurrentWeather(

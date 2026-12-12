@@ -26,9 +26,6 @@ export function App() {
     const controller = new AbortController();
     let active = true;
 
-    setIsLoading(true);
-    setErrorMessage('');
-
     searchAndBuildLocation(query.city, query.units, controller.signal)
       .then((locationResult) => {
         if (!active) {
@@ -68,6 +65,8 @@ export function App() {
       <SearchPanel
         isLoading={isLoading}
         onSearch={(city, units) => {
+          setErrorMessage('');
+          setIsLoading(true);
           setQuery({ city, units });
         }}
       />

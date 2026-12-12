@@ -11,6 +11,15 @@
     "es2024": true
   },
   "rules": {
+    "eslint/max-lines-per-function": [
+      "warn",
+      {
+        "max": 100,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off",
     "typescript/no-explicit-any": "error",
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
