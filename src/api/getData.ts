@@ -211,6 +211,24 @@ export const searchAndBuildLocation = async (
   }
 };
 
+export const refreshSavedLocation = async (
+  location: SavedLocation,
+  signal?: AbortSignal
+): Promise<SavedLocation> => {
+  try {
+    const weather = await getCurrentWeather(
+      location.latitude,
+      location.longitude,
+      location.units,
+      signal
+    );
+
+    return toSuccessLocation(location, weather);
+  } catch (error) {
+    return toErrorLocation(location, error);
+  }
+};
+
 export const upsertSavedLocation = (
   items: SavedLocation[],
   nextLocation: SavedLocation

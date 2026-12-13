@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getCoordinates,
   getCurrentWeather,
+  refreshSavedLocation,
   searchAndBuildLocation,
   upsertSavedLocation,
 } from './getData';
@@ -158,5 +159,71 @@ describe('upsertSavedLocation', () => {
 
     const replaced = upsertSavedLocation(added, second);
     expect(replaced).toEqual([second]);
+  });
+});
+
+describe('refreshSavedLocation', () => {
+  it('updates weather by saved coordinates', async () => {
+    fetchMock.mockResolvedValueOnce(
+      createJsonResponse({
+        current: {
+          temperature_2m: 21.76,
+          weather_code: 1,
+        },
+      })
+    );
+
+    const savedLocation: SavedLocation = {
+      id: 'berlin-52.5200-13.4100-metric',
+      name: 'Berlin',
+      latitude: 52.52,
+      longitude: 13.41,
+      units: 'metric',
+      status: 'success',
+      weather: {
+        temp: 10,
+        code: 3,
+        fetchedAt: 1,
+      },
+    };
+
+    const result = await refreshSavedLocation(savedLocation);
+
+    expect(result.id).toBe(savedLocation.id);
+    expect(result.name).toBe(savedLocation.name);
+    expect(result.status).toBe('success');
+    expect(result.weather?.temp).toBe(21.8);
+    expect(result.weather?.code).toBe(1);
+  });
+
+  it('returns error status when refresh request fails', async () => {
+    fetchMock.mockResolvedValueOnce(
+      createJsonResponse(
+        {
+          error: true,
+          reason: 'Quota exceeded',
+        },
+        { status: 400 }
+      )
+    );
+
+    const savedLocation: SavedLocation = {
+      id: 'kyiv-50.4500-30.5230-metric',
+      name: 'Kyiv',
+      latitude: 50.45,
+      longitude: 30.523,
+      units: 'metric',
+      status: 'success',
+      weather: {
+        temp: 11,
+        code: 2,
+        fetchedAt: 1,
+      },
+    };
+
+    const result = await refreshSavedLocation(savedLocation);
+
+    expect(result.status).toBe('error');
+    expect(result.error).toContain('Weather request failed');
   });
 });
