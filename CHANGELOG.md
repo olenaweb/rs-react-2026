@@ -39,3 +39,11 @@
 - **Decision & justification:** Unresolved (not student's call) — the user asked whether their interpretation matched the task; they have not selected or justified a component/state ownership option.
 - **Concepts explained:** `useLocalStorage` can initialize React state from stored JSON and synchronize subsequent list changes back to storage. The parent can pass the list and handlers to `HistoryPanel`; successful search updates the current result but does not save it automatically, and removing a saved item need not clear the current weather result.
 - **TODO:** Decide and justify where the shared list and persistence hook are owned before implementing this slice.
+
+## 2026-12-14 — GitHub Pages base path fix
+
+- **Did:** Updated Vite config for GitHub Pages deployment so production assets resolve under the repository path; no feature logic changed.
+- **Options considered:** Keep default root-relative asset paths (`/assets/...`) or set an explicit Vite `base` for project pages (`/rs-react-2026/`). Criteria: where the app is hosted, actual asset URL resolution in production, and avoiding 404s for the JS bundle.
+- **Decision & justification:** The student chose to apply the explicit `base` path fix after confirming that root-relative `/assets` returns 404 while `/rs-react-2026/assets` returns 200 in production.
+- **Concepts explained:** GitHub project pages are served from a subpath, so root-relative asset links point to the wrong location unless `base` is configured.
+- **TODO:** Rebuild and redeploy to `gh-pages`, then verify in browser devtools that `index.html` references `/rs-react-2026/assets/...` and no script 404s remain.
