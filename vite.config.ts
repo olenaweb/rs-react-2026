@@ -18,6 +18,7 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/rs-react-2026/',
   plugins: [react()],
   test: {
     globals: true,
