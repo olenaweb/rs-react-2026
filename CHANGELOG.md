@@ -31,3 +31,11 @@
 - **Decision & justification:** The student chose `temp` because it stores the returned temperature in the selected units without conversion; chose `useState` because it is sufficient for the current scope; deferred the test-strategy decision until implementation is complete.
 - **Concepts explained:** `tempC` was an example in the assignment's data shape, not a mandatory field name; a neutral field name avoids falsely claiming Celsius when values may be imperial. The task's saved-location state remains the shared source for history and per-item lifecycle.
 - **TODO:** Revisit test scope and strategy last, as requested; implement only after each upcoming design choice is made and recorded. Ensure the saved-location addition is an explicit user action, separate from a successful search.
+
+## 2026-12-13 — Saved locations and persistence concept
+
+- **Did:** Reviewed the proposed `WeatherPanel`/`HistoryPanel` flow against Features 4–6 in `docs/TASK.md`; no code changes were made.
+- **Options considered:** The shared saved-location list can be owned by a parent component using `useLocalStorage`, or persistence could be placed inside `HistoryPanel`. Criteria: one source of truth, props-based list/actions, reusable persistence logic, and separation of current search results from saved items. Reading: `docs/TASK.md`, Features 4–6.
+- **Decision & justification:** Unresolved (not student's call) — the user asked whether their interpretation matched the task; they have not selected or justified a component/state ownership option.
+- **Concepts explained:** `useLocalStorage` can initialize React state from stored JSON and synchronize subsequent list changes back to storage. The parent can pass the list and handlers to `HistoryPanel`; successful search updates the current result but does not save it automatically, and removing a saved item need not clear the current weather result.
+- **TODO:** Decide and justify where the shared list and persistence hook are owned before implementing this slice.
